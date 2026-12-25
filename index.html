@@ -1,363 +1,242 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidade — FutStar</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FutStar — Política de Privacidade / Privacy Policy / Política de Privacidad</title>
   <style>
     :root {
+      color-scheme: dark light;
       --bg: #050810;
-      --bg-card: #0D1529;
-      --bg-elevated: #1A2340;
-      --accent: #00FF87;
-      --accent-dim: rgba(0,255,135,0.12);
-      --accent-border: rgba(0,255,135,0.25);
-      --text: #FFFFFF;
-      --text-muted: rgba(255,255,255,0.58);
-      --border: rgba(255,255,255,0.07);
-      --amber: #F59E0B;
-      --radius: 14px;
+      --card: #0b1628;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00ff87;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #01875f;
+      }
+    }
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
+      padding: 24px 16px 48px;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.75;
-      font-size: 15px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
     }
-    .container { max-width: 720px; margin: 0 auto; padding: 0 20px 80px; }
-
-    /* ── Header ── */
-    header {
-      text-align: center;
-      padding: 56px 20px 44px;
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .top {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
     }
-    .logo-wrap {
-      width: 72px; height: 72px; border-radius: 20px;
-      background: var(--accent-dim); border: 1px solid var(--accent-border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 36px; margin: 0 auto 20px;
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0 0 8px;
     }
-    h1 { color: var(--accent); font-size: 1.75rem; font-weight: 800; margin-bottom: 6px; }
-    .app-name { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
-    .lang-row { display: flex; gap: 8px; justify-content: center; }
-    .lang-btn {
-      background: var(--bg-card); border: 1px solid var(--border);
-      color: var(--text-muted); padding: 7px 18px; border-radius: 24px;
-      cursor: pointer; font-size: 0.85rem; transition: all 0.18s;
+    nav {
+      font-size: 14px;
+      color: var(--muted);
     }
-    .lang-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
-    .lang-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
-
-    /* ── Sections ── */
-    .section {
-      background: var(--bg-card); border-radius: var(--radius);
-      border: 1px solid var(--border); padding: 24px 26px;
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .lang-header {
+      margin: 24px 0 16px;
+    }
+    .lang-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 24px;
+      margin: 0 0 4px;
+    }
+    .updated {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
       margin-bottom: 12px;
     }
-    .badge {
-      display: inline-block;
-      background: var(--accent-dim); border: 1px solid var(--accent-border);
-      color: var(--accent); padding: 2px 11px; border-radius: 20px;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em;
-      margin-bottom: 12px; text-transform: uppercase;
+    .card h3 {
+      font-size: 16px;
+      margin: 0 0 8px;
     }
-    h2 { color: var(--text); font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
-    p { color: var(--text-muted); margin-bottom: 10px; }
-    p:last-child { margin-bottom: 0; }
-    ul { color: var(--text-muted); padding-left: 22px; }
-    li { margin-bottom: 7px; }
-    li:last-child { margin-bottom: 0; }
-    strong { color: var(--text); font-weight: 600; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .contact-box {
-      background: var(--bg-elevated); border-radius: 10px;
-      padding: 16px 18px; margin-top: 14px;
-      border: 1px solid var(--border);
+    .card p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
     }
-    .contact-box p { margin-bottom: 4px; }
-    .contact-box .email { color: var(--accent); font-weight: 600; font-size: 1rem; }
-
-    .notice {
-      background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25);
-      border-radius: 10px; padding: 14px 16px; margin-top: 12px;
-    }
-    .notice p { color: rgba(245,158,11,0.9); margin: 0; font-size: 0.9rem; }
-
-    .updated {
-      text-align: center; color: var(--text-muted);
-      font-size: 0.8rem; margin-top: 40px; padding-top: 24px;
+    .divider {
+      border: 0;
       border-top: 1px solid var(--border);
+      margin: 32px 0;
     }
-
-    /* ── Lang visibility ── */
-    [data-lang="en"] { display: none; }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-<div class="container">
-
-  <header>
-    <div class="logo-wrap">⚽</div>
-    <h1 id="page-title">Política de Privacidade</h1>
-    <p class="app-name">FutStar — Treino de Futebol</p>
-    <div class="lang-row">
-      <button class="lang-btn active" onclick="setLang('pt')">🇧🇷 Português</button>
-      <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
-    </div>
-  </header>
-
-  <!-- ══════════════════════════════════════════
-       PORTUGUÊS
-  ══════════════════════════════════════════ -->
-  <div data-lang="pt">
-
-    <div class="section">
-      <span class="badge">Introdução</span>
-      <h2>Bem-vindo ao FutStar</h2>
-      <p>O <strong>FutStar</strong> é um aplicativo de treino de futebol desenvolvido por <strong>4AWB</strong>. Esta Política de Privacidade explica como recolhemos, utilizamos e protegemos as suas informações quando usa o nosso aplicativo.</p>
-      <p>Ao usar o FutStar, você concorda com as práticas descritas nesta política. Se não concordar, por favor não utilize o aplicativo.</p>
+  <main>
+    <div class="top">
+      <p class="brand">FutStar</p>
+      <nav><a href="#pt">Português (BR)</a> · <a href="#en">English</a> · <a href="#es">Español</a> · <a href="terms.html">Termos / Terms / Términos</a></nav>
     </div>
 
-    <div class="section">
-      <span class="badge">Dados Coletados</span>
-      <h2>Que dados recolhemos?</h2>
-      <ul>
-        <li><strong>Conta:</strong> endereço de e-mail e nome de exibição (via Google Sign-In ou registo por e-mail)</li>
-        <li><strong>Histórico de treino:</strong> datas, XP (pontos de experiência) e títulos dos treinos realizados</li>
-        <li><strong>Registos de sono:</strong> horas de sono inseridas manualmente</li>
-        <li><strong>Data de nascimento:</strong> utilizada para calcular a divisão etária CBF (Sub-7 a Sénior)</li>
-        <li><strong>Metas semanais:</strong> número de dias de treino definidos por semana</li>
-        <li><strong>Desafios diários:</strong> registo de desafios completados</li>
-        <li><strong>Dados locais:</strong> preferências de interface armazenadas apenas no dispositivo</li>
-      </ul>
-      <p style="margin-top:12px;">Nunca recolhemos dados de localização, contactos, câmara ou microfone.</p>
-    </div>
+    <article id="pt" lang="pt">
+      <header class="lang-header">
+        <span class="lang-badge">Português (BR)</span>
+        <h2>Política de Privacidade</h2>
+        <p class="updated">Última atualização: dezembro de 2026</p>
+      </header>
 
-    <div class="section">
-      <span class="badge">Uso dos Dados</span>
-      <h2>Como usamos os seus dados?</h2>
-      <ul>
-        <li>Manter e sincronizar o seu progresso de treino entre dispositivos</li>
-        <li>Calcular estatísticas, sequências e XP</li>
-        <li>Exibir a sua divisão etária CBF</li>
-        <li>Permitir que os pais/responsáveis acompanhem o progresso (Área dos Pais)</li>
-        <li>Gerir a sua assinatura PRO</li>
-        <li>Melhorar o aplicativo com base em padrões de uso agregados e anonimizados</li>
-      </ul>
-    </div>
+      <section class="card">
+        <h3>O que coletamos</h3>
+        <p>Ficam só no seu aparelho: nome, foto, idade, data de nascimento, sono, progresso dos treinos e PIN dos pais. Vão para o servidor (Firebase), ligados a um código anônimo: apelido automático, posição, XP e sequência do ranking; sua meta semanal; e os desafios do dia concluídos. Não pedimos e-mail, telefone nem localização.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Terceiros</span>
-      <h2>Serviços de terceiros</h2>
-      <ul>
-        <li>
-          <strong>Firebase / Google:</strong> autenticação e armazenamento em nuvem.
-          <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Política do Firebase ↗</a>
-        </li>
-        <li>
-          <strong>Google AdMob:</strong> publicidade exibida a utilizadores da versão gratuita.
-          Os anúncios são apresentados sem personalização por padrão.
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política do Google ↗</a>
-        </li>
-        <li>
-          <strong>RevenueCat:</strong> gestão de assinaturas e compras in-app (versão PRO).
-          <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">Política do RevenueCat ↗</a>
-        </li>
-      </ul>
-      <p style="margin-top:12px;"><strong>Não vendemos, alugamos nem partilhamos</strong> os seus dados pessoais com terceiros para fins de marketing ou publicidade directa.</p>
-    </div>
+      <section class="card">
+        <h3>Por que coletamos</h3>
+        <p>Para personalizar seus treinos, calcular seu progresso e gerar relatórios para a Área dos Pais. Sem esses dados, o app não funciona direito.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Crianças</span>
-      <h2>Privacidade de Crianças</h2>
-      <p>O FutStar é destinado a jogadores de futebol de todas as idades, incluindo crianças. Para utilizadores com menos de 13 anos, recomendamos que os pais ou responsáveis supervisionem o registo e uso do aplicativo.</p>
-      <p>Não recolhemos intencionalmente dados pessoais de crianças menores de 13 anos sem o consentimento verificável de um progenitor ou responsável. Se tiver conhecimento de que uma criança forneceu dados sem esse consentimento, por favor contacte-nos para remoção imediata.</p>
-      <div class="notice">
-        <p>⚠️ A <strong>Área dos Pais</strong> foi desenvolvida especificamente para que os responsáveis acompanhem o progresso e os hábitos de saúde dos seus filhos de forma segura.</p>
-      </div>
-    </div>
+      <section class="card">
+        <h3>Anúncios</h3>
+        <p>Na versão gratuita, o Google AdMob mostra anúncios não personalizados, com classificação livre. Ele pode usar identificadores do aparelho para exibir e medir os anúncios. O FutStar PRO remove os anúncios.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">LGPD — Seus Direitos</span>
-      <h2>Os seus direitos (Lei nº 13.709/2018)</h2>
-      <p>De acordo com a Lei Geral de Proteção de Dados (LGPD), você tem direito a:</p>
-      <ul>
-        <li>Confirmar a existência de tratamento dos seus dados</li>
-        <li>Aceder aos dados que armazenamos sobre si</li>
-        <li>Corrigir dados incompletos, inexatos ou desatualizados</li>
-        <li>Solicitar a eliminação dos seus dados pessoais</li>
-        <li>Revogar o consentimento a qualquer momento</li>
-        <li>Obter portabilidade dos seus dados</li>
-        <li>Ser informado sobre com quem partilhamos os seus dados</li>
-      </ul>
-      <p style="margin-top:12px;">Para exercer qualquer desses direitos, contacte-nos pelo endereço abaixo. Responderemos no prazo de 15 dias úteis.</p>
-    </div>
+      <section class="card">
+        <h3>Crianças e adolescentes</h3>
+        <p>O FutStar é usado por crianças e adolescentes e coleta o mínimo de dados. Menores de 13 anos precisam de autorização dos pais. Os pais podem apagar os dados no app ou pedir a exclusão por e-mail.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Retenção de Dados</span>
-      <h2>Por quanto tempo guardamos os seus dados?</h2>
-      <p>Os seus dados são mantidos enquanto a sua conta estiver activa. Ao eliminar a sua conta dentro do aplicativo, todos os dados pessoais associados são removidos dos nossos servidores no prazo de 30 dias.</p>
-      <p>Dados anonimizados e agregados (utilizados para estatísticas gerais) podem ser retidos por prazo indeterminado.</p>
-    </div>
+      <section class="card">
+        <h3>Seus direitos</h3>
+        <p>Você pode acessar, corrigir ou apagar todos os seus dados diretamente no app (Perfil → Apagar minha conta) ou entrando em contato conosco. Se o app falhar, informações técnicas (aparelho, versão e erro) são enviadas ao Sentry para correção. Se você usar o formulário de problemas, o que escrever nele é enviado para nós.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Contacto</span>
-      <h2>Entre em contacto</h2>
-      <p>Para questões sobre privacidade, eliminação de dados ou exercício dos seus direitos:</p>
-      <div class="contact-box">
-        <p>Responsável pelo tratamento de dados</p>
-        <p class="email">📧 <a href="mailto:awbboscardin@gmail.com">awbboscardin@gmail.com</a></p>
-        <p style="margin-top:6px;font-size:0.85rem;">Resposta em até 15 dias úteis.</p>
-      </div>
-    </div>
+      <section class="card">
+        <h3>Contato</h3>
+        <p>Dúvidas ou solicitações? Envie um e-mail para:<br>awbboscardin@gmail.com</p>
+      </section>
+    </article>
+<hr class="divider">
 
-    <div class="section">
-      <span class="badge">Actualizações</span>
-      <h2>Alterações a esta Política</h2>
-      <p>Podemos actualizar esta Política de Privacidade periodicamente. Notificaremos sobre alterações significativas através de um aviso dentro do aplicativo. O uso continuado após as alterações constitui aceitação da nova política.</p>
-    </div>
+    <article id="en" lang="en">
+      <header class="lang-header">
+        <span class="lang-badge">English</span>
+        <h2>Privacy Policy</h2>
+        <p class="updated">Last updated: December 2026</p>
+      </header>
 
-  </div><!-- /pt -->
+      <section class="card">
+        <h3>What we collect</h3>
+        <p>Stored only on your device: name, photo, age, date of birth, sleep, workout progress, and parent PIN. Sent to the server (Firebase), linked to an anonymous ID: auto-generated nickname, position, XP, and streak for the ranking; your weekly goal; and completed daily challenges. We do not ask for email, phone, or location.</p>
+      </section>
 
-  <!-- ══════════════════════════════════════════
-       ENGLISH
-  ══════════════════════════════════════════ -->
-  <div data-lang="en">
+      <section class="card">
+        <h3>Why we collect it</h3>
+        <p>To personalize your training, track your progress and generate reports for the Parent Area. Without this data, the app can&#39;t work properly.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Introduction</span>
-      <h2>Welcome to FutStar</h2>
-      <p><strong>FutStar</strong> is a football training app developed by <strong>4AWB</strong>. This Privacy Policy explains how we collect, use, and protect your information when you use our app.</p>
-      <p>By using FutStar, you agree to the practices described in this policy. If you disagree, please do not use the app.</p>
-    </div>
+      <section class="card">
+        <h3>Ads</h3>
+        <p>In the free version, Google AdMob shows non-personalized, family-friendly ads. It may use device identifiers to display and measure ads. FutStar PRO removes ads.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Data Collected</span>
-      <h2>What data do we collect?</h2>
-      <ul>
-        <li><strong>Account:</strong> email address and display name (via Google Sign-In or email registration)</li>
-        <li><strong>Training history:</strong> dates, XP (experience points), and workout titles</li>
-        <li><strong>Sleep logs:</strong> sleep hours entered manually by the user</li>
-        <li><strong>Date of birth:</strong> used to calculate your CBF age division (Sub-7 to Senior)</li>
-        <li><strong>Weekly goals:</strong> number of training days set per week</li>
-        <li><strong>Daily challenges:</strong> record of completed challenges</li>
-        <li><strong>Local data:</strong> UI preferences stored only on the device</li>
-      </ul>
-      <p style="margin-top:12px;">We never collect location data, contacts, camera, or microphone data.</p>
-    </div>
+      <section class="card">
+        <h3>Children and teens</h3>
+        <p>FutStar is used by children and teens and collects minimal data. Users under 13 need parental permission. Parents can delete data in the app or request deletion by email.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Data Use</span>
-      <h2>How do we use your data?</h2>
-      <ul>
-        <li>Maintain and sync your training progress across devices</li>
-        <li>Calculate statistics, streaks, and XP</li>
-        <li>Display your CBF age division</li>
-        <li>Allow parents/guardians to track progress (Parents Area)</li>
-        <li>Manage your PRO subscription</li>
-        <li>Improve the app based on aggregated, anonymized usage patterns</li>
-      </ul>
-    </div>
+      <section class="card">
+        <h3>Your rights</h3>
+        <p>You can access, correct or delete all your data directly in the app (Profile → Delete my account) or by contacting us. If the app crashes, technical information (device, version, and error) is sent to Sentry for troubleshooting. If you use the bug report form, whatever you write there is sent to us.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Third Parties</span>
-      <h2>Third-party services</h2>
-      <ul>
-        <li>
-          <strong>Firebase / Google:</strong> authentication and cloud storage.
-          <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy ↗</a>
-        </li>
-        <li>
-          <strong>Google AdMob:</strong> advertising shown to free-tier users.
-          Ads are non-personalized by default.
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy ↗</a>
-        </li>
-        <li>
-          <strong>RevenueCat:</strong> in-app purchases and PRO subscription management.
-          <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy ↗</a>
-        </li>
-      </ul>
-      <p style="margin-top:12px;"><strong>We do not sell, rent, or share</strong> your personal data with third parties for marketing or direct advertising purposes.</p>
-    </div>
+      <section class="card">
+        <h3>Contact</h3>
+        <p>Questions or requests? Send an email to:<br>awbboscardin@gmail.com</p>
+      </section>
+    </article>
+<hr class="divider">
 
-    <div class="section">
-      <span class="badge">Children</span>
-      <h2>Children's Privacy</h2>
-      <p>FutStar is designed for football players of all ages, including children. For users under 13, we recommend that a parent or guardian supervise account registration and app usage.</p>
-      <p>We do not knowingly collect personal information from children under 13 without verifiable parental consent. If you believe a child has provided data without such consent, please contact us for immediate removal.</p>
-      <div class="notice">
-        <p>⚠️ The <strong>Parents Area</strong> was designed specifically so guardians can safely monitor their children's training progress and health habits.</p>
-      </div>
-    </div>
+    <article id="es" lang="es">
+      <header class="lang-header">
+        <span class="lang-badge">Español</span>
+        <h2>Política de Privacidad</h2>
+        <p class="updated">Última actualización: diciembre de 2026</p>
+      </header>
 
-    <div class="section">
-      <span class="badge">Your Rights</span>
-      <h2>Your Rights (LGPD / GDPR)</h2>
-      <p>Under applicable data protection laws, you have the right to:</p>
-      <ul>
-        <li>Confirm whether we process your personal data</li>
-        <li>Access the data we hold about you</li>
-        <li>Correct inaccurate or incomplete data</li>
-        <li>Request deletion of your personal data</li>
-        <li>Withdraw consent at any time</li>
-        <li>Data portability</li>
-        <li>Know with whom we share your data</li>
-      </ul>
-      <p style="margin-top:12px;">To exercise any of these rights, contact us at the address below. We will respond within 15 business days.</p>
-    </div>
+      <section class="card">
+        <h3>Qué recopilamos</h3>
+        <p>Se guardan solo en tu dispositivo: nombre, foto, edad, fecha de nacimiento, sueño, progreso de entrenamientos y PIN de padres. Se envían al servidor (Firebase), vinculados a un código anónimo: apodo automático, posición, XP y racha del ranking; tu meta semanal; y los desafíos diarios completados. No pedimos correo, teléfono ni ubicación.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Data Retention</span>
-      <h2>How long do we keep your data?</h2>
-      <p>Your data is kept for as long as your account is active. When you delete your account within the app, all associated personal data is removed from our servers within 30 days.</p>
-      <p>Anonymized, aggregated data (used for general statistics) may be retained indefinitely.</p>
-    </div>
+      <section class="card">
+        <h3>Por qué lo recopilamos</h3>
+        <p>Para personalizar tus entrenos, calcular tu progreso y generar informes para el Área de Padres. Sin estos datos, la app no funciona bien.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Contact</span>
-      <h2>Get in touch</h2>
-      <p>For privacy questions, data deletion, or to exercise your rights:</p>
-      <div class="contact-box">
-        <p>Data Controller</p>
-        <p class="email">📧 <a href="mailto:awbboscardin@gmail.com">awbboscardin@gmail.com</a></p>
-        <p style="margin-top:6px;font-size:0.85rem;">Response within 15 business days.</p>
-      </div>
-    </div>
+      <section class="card">
+        <h3>Anuncios</h3>
+        <p>En la versión gratuita, Google AdMob muestra anuncios no personalizados con clasificación apta para todo público. Puede usar identificadores del dispositivo para mostrar y medir los anuncios. FutStar PRO elimina los anuncios.</p>
+      </section>
 
-    <div class="section">
-      <span class="badge">Updates</span>
-      <h2>Changes to this Policy</h2>
-      <p>We may update this Privacy Policy periodically. We will notify you of significant changes via an in-app notice. Continued use after changes constitutes acceptance of the updated policy.</p>
-    </div>
+      <section class="card">
+        <h3>Niños y adolescentes</h3>
+        <p>FutStar es usado por niños y adolescentes y recopila el mínimo de datos. Los menores de 13 años necesitan autorización de sus padres. Los padres pueden borrar los datos en la app o solicitar la eliminación por correo.</p>
+      </section>
 
-  </div><!-- /en -->
+      <section class="card">
+        <h3>Tus derechos</h3>
+        <p>Puedes acceder, corregir o borrar todos tus datos directamente en la app (Perfil → Borrar mi cuenta) o contactándonos. Si la app falla, se envía información técnica (dispositivo, versión y error) a Sentry para corregirla. Si usas el formulario de problemas, lo que escribas en él nos es enviado.</p>
+      </section>
 
-  <p class="updated">Última atualização / Last updated: Novembro 2026</p>
-
-</div><!-- /container -->
-
-<script>
-  function setLang(lang) {
-    document.querySelectorAll('[data-lang]').forEach(el => {
-      el.style.display = el.dataset.lang === lang ? 'block' : 'none';
-    });
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.classList.toggle('active',
-        (btn.textContent.includes('Português') && lang === 'pt') ||
-        (btn.textContent.includes('English')   && lang === 'en')
-      );
-    });
-    document.getElementById('page-title').textContent =
-      lang === 'pt' ? 'Política de Privacidade' : 'Privacy Policy';
-    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-  }
-</script>
+      <section class="card">
+        <h3>Contacto</h3>
+        <p>¿Dudas o solicitudes? Envía un correo a:<br>awbboscardin@gmail.com</p>
+      </section>
+    </article>
+    <footer>
+      <p>FutStar · <a href="terms.html">Termos / Terms / Términos</a></p>
+    </footer>
+  </main>
 </body>
 </html>
